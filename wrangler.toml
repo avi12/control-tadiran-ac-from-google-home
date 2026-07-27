@@ -1,0 +1,28 @@
+name = "tadiran-ac-light"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+# Non-secret config for the Tadiran consumer cloud API.
+# TADIRAN_CLIENT_ID is the app's public Cognito app-client id (reverse-engineered; the
+# same for everyone). TADIRAN_ORG and TADIRAN_DEVICE_ID are YOURS — fill them in from
+# `python reverse/tadiran_mobile.py list` (see README, "Finding your own IDs").
+# TADIRAN_DEVICE_ID is optional — if omitted, the Worker auto-picks your first AC unit.
+[vars]
+OAUTH_CLIENT_ID = "tadiran-ac-google"
+TADIRAN_CLIENT_ID = "312eed498hlvku8pdup0lvfpir"
+TADIRAN_REGION = "eu-west-1"
+TADIRAN_ORG = "tenant-YOUR-TENANT-UUID"        # the OrganizationID header value (keep the "tenant-" prefix)
+TADIRAN_DEVICE_ID = ""                          # optional; leave blank to auto-pick your first AC
+
+# KV for the cached Cognito tokens + short-lived OAuth auth codes.
+# Create it with:  npx wrangler kv namespace create AC_KV
+# then paste the printed id below.
+[[kv_namespaces]]
+binding = "AC_KV"
+id = "YOUR-KV-NAMESPACE-ID"
+
+# Secrets are NOT stored here. Set them with `npx wrangler secret put <NAME>`:
+#   TADIRAN_REFRESH       (contents of reverse/refresh_token.txt — the Cognito refresh token)
+#   OAUTH_CLIENT_SECRET   (you choose a long random string; also entered in Google console)
+#   AUTH_TOKEN            (you choose a long random string; the fixed bearer Google stores)

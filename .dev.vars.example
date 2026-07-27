@@ -1,0 +1,10 @@
+# Copy to `.dev.vars` for local `wrangler dev`. For production use `wrangler secret put <NAME>`.
+# These are SECRETS — `.dev.vars` is git-ignored; never commit the real file.
+
+# Cognito refresh token for your MyTadiran account.
+# Mint it with:  python reverse/tadiran_phone_login.py start +9725XXXXXXXX  then  code <sms>
+TADIRAN_REFRESH="your-cognito-refresh-token"
+
+# You invent these two long random strings; they are also entered in the Google Home console.
+OAUTH_CLIENT_SECRET="choose-a-long-random-string"   # the OAuth client secret Google stores
+AUTH_TOKEN="choose-another-long-random-string"      # the fixed bearer Google keeps after linking
