@@ -1,0 +1,34 @@
+# Secrets — never commit
+.dev.vars
+electra_creds.json
+reverse/refresh_token.txt
+reverse/tadiran_tokens.json
+reverse/phone_session.json
+
+# OPER / device snapshots captured during discovery
+before.json
+after.json
+*.snapshot.json
+
+# Node / Cloudflare
+node_modules/
+.wrangler/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS / agent
+.idea/
+.vscode/
+.claude/
+.DS_Store
+
+# Reverse-engineering scratch (the checked-in APK is kept intentionally; ignore the rest)
+reverse/decoded/
+reverse/hermes-dec/
+reverse/*.xapk
+reverse/apktool.jar
+reverse/disasm.txt
