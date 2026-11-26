@@ -22,8 +22,8 @@ Deployed to `https://tadiran-ac-light.<your-subdomain>.workers.dev` on a free Cl
 - Write: `PUT /mobile-app/api/v1/devices/<device_id>/shadow/update/` body `[{"name":"light","value":bool}]` (direct list; lowercase key; **PUT**).
 
 ## 2. Cloudflare deployment
-- `npx wrangler login` is a **two-step browser OAuth**: (a) sign in to Cloudflare (Google SSO is fine), then (b) a separate **"Wrangler wants access → Allow"** screen — the Allow is what fires the `localhost:8976` callback. It **times out** if you dawdle ("Timed out waiting for authorization code") — just re-run `wrangler login`.
-- KV: `npx wrangler kv namespace create AC_KV` → paste the printed id into `wrangler.toml` (`id = "..."`).
+- `bunx wrangler login` is a **two-step browser OAuth**: (a) sign in to Cloudflare (Google SSO is fine), then (b) a separate **"Wrangler wants access → Allow"** screen — the Allow is what fires the `localhost:8976` callback. It **times out** if you dawdle ("Timed out waiting for authorization code") — just re-run `wrangler login`.
+- KV: `bunx wrangler kv namespace create AC_KV` → paste the printed id into `wrangler.toml` (`id = "..."`).
 - Secrets (piped, no trailing newline — use `printf '%s'` not `echo`): `TADIRAN_REFRESH` (= `reverse/refresh_token.txt`), `OAUTH_CLIENT_SECRET` (random; also entered in Google console), `AUTH_TOKEN` (random; the fixed bearer Google stores at link time).
 
 ### 2a. workers.dev subdomain — the deploy blocker (IMPORTANT)
@@ -76,7 +76,7 @@ Navigation that worked (Home app already foreground, `com.google.android.apps.ch
 6. **"Smart devices added: AC light → Living Room"** → tap **Done**. Device tile "AC light" now on the home screen.
 
 Verifying / live debugging:
-- `npx wrangler tail tadiran-ac-light --format pretty` (background) streams every Google hit — invaluable to confirm/diagnose linking in real time.
+- `bunx wrangler tail tadiran-ac-light --format pretty` (background) streams every Google hit — invaluable to confirm/diagnose linking in real time.
 
 ### Gotchas hit during ADB automation
 - **Screen timeout = lock screen mid-flow.** The phone locked itself during a `sleep`; subsequent taps hit the lock screen (fingerprint required, can't be automated). Before a long automation run, keep it awake: `adb shell svc power stayon true` (or Developer Options "Stay awake"), or send `input keyevent KEYCODE_WAKEUP` periodically. Re-locking needs the **user** to unlock (biometric/PIN).
@@ -87,6 +87,6 @@ Verifying / live debugging:
 - OUTSTANDING (cosmetic / user-only): a voice command or Home-app tile toggle demonstrated live (blocked only by the phone lock screen); optionally rename the integration from "AC" to something clearer; optional HomeGraph ReportState for instant state push.
 
 ## 7. Token durability / maintenance
-- `reverse/refresh_token.txt` (Cognito refresh token, phone-OTP) → if it expires, re-mint with `python reverse/tadiran_phone_login.py start +9725XXX` then `code <sms>`, update the `TADIRAN_REFRESH` Worker secret (`printf '%s' "$(cat reverse/refresh_token.txt)" | npx wrangler secret put TADIRAN_REFRESH`), redeploy.
+- `reverse/refresh_token.txt` (Cognito refresh token, phone-OTP) → if it expires, re-mint with `python reverse/tadiran_phone_login.py start +9725XXX` then `code <sms>`, update the `TADIRAN_REFRESH` Worker secret (`printf '%s' "$(cat reverse/refresh_token.txt)" | bunx wrangler secret put TADIRAN_REFRESH`), redeploy.
 - `AUTH_TOKEN` is the fixed bearer Google stored at link time; rotating it would require re-linking in the Home app, so leave it.
 </content>

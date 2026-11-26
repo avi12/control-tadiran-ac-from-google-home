@@ -47,7 +47,7 @@ The control recipe (reverse-engineered — see [research](#the-research)):
 ## Setup
 
 ### 0. Prerequisites
-- Node + npm, and a free [Cloudflare](https://cloudflare.com) account.
+- Node + Bun, and a free [Cloudflare](https://cloudflare.com) account.
 - The Google account you use in the Google Home app.
 - A MyTadiran account (your AC already added to the app).
 
@@ -82,18 +82,18 @@ python reverse/tadiran_mobile.py light on
 ### 3. Deploy the Worker
 
 ```bash
-npm install
-npx wrangler login
-npx wrangler kv namespace create AC_KV     # paste the printed id into wrangler.toml
+bun install
+bunx wrangler login
+bunx wrangler kv namespace create AC_KV     # paste the printed id into wrangler.toml
 
 # in wrangler.toml, set TADIRAN_ORG (and optionally TADIRAN_DEVICE_ID)
 
 # secrets (not committed):
-printf '%s' "$(cat reverse/refresh_token.txt)" | npx wrangler secret put TADIRAN_REFRESH
-npx wrangler secret put OAUTH_CLIENT_SECRET   # invent a long random string — save it for step 4
-npx wrangler secret put AUTH_TOKEN            # invent another long random string
+printf '%s' "$(cat reverse/refresh_token.txt)" | bunx wrangler secret put TADIRAN_REFRESH
+bunx wrangler secret put OAUTH_CLIENT_SECRET   # invent a long random string — save it for step 4
+bunx wrangler secret put AUTH_TOKEN            # invent another long random string
 
-npx wrangler deploy                           # → https://tadiran-ac-light.<you>.workers.dev
+bunx wrangler deploy                           # → https://tadiran-ac-light.<you>.workers.dev
 ```
 
 Verify it reaches your AC (read-only):
@@ -119,7 +119,7 @@ Home account → **Create project** → add a **Cloud-to-cloud** integration:
 
 Google Home app → **+ Add** → **Works with Google Home** → pick **`[test] …`** → it runs
 the OAuth (auto-approves) and fires the first SYNC. If it doesn't appear, say
-"Hey Google, sync my devices." Watch it live with `npx wrangler tail`.
+"Hey Google, sync my devices." Watch it live with `bunx wrangler tail`.
 
 Full deploy/linking gotchas (Cloudflare subdomain registration, CloudFront/WAF, ADB
 linking): [`docs/deployment-and-linking.md`](docs/deployment-and-linking.md).
@@ -155,8 +155,8 @@ from APKPure) for reproducibility.
 | `src/index.js` | The Cloudflare Worker: OAuth + Google fulfillment + Tadiran client + `/health` |
 | `wrangler.toml` | Worker config (fill in your `TADIRAN_ORG` and KV id) |
 | `.dev.vars.example` | Template for local secrets (`wrangler dev`) |
-| `test/smoke.mjs` | Offline tests of OAuth + fulfillment (`npm test`) |
-| `test/live.mjs` | Read-only live check against the real cloud (`npm run live`) |
+| `test/smoke.mjs` | Offline tests of OAuth + fulfillment (`bun run test`) |
+| `test/live.mjs` | Read-only live check against the real cloud (`bun run live`) |
 | `discover_light.py` | Electra-platform light-field discovery tool |
 | `reverse/` | Reverse-engineering findings, the MyTadiran client, and the APK |
 | `docs/` | Deployment & linking research notes |

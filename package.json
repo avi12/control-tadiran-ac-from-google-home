@@ -2,6 +2,8 @@
   "name": "tadiran-ac-light",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "bun@1.4.5",
+  "trustedDependencies": ["esbuild", "workerd"],
   "type": "module",
   "description": "Cloudflare Worker bridging the Tadiran AC display light to Google Home (Cloud-to-cloud, direct Tadiran cloud control).",
   "scripts": {

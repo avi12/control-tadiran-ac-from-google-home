@@ -16,13 +16,13 @@ TADIRAN_ORG = "tenant-YOUR-TENANT-UUID"        # the OrganizationID header value
 TADIRAN_DEVICE_ID = ""                          # optional; leave blank to auto-pick your first AC
 
 # KV for the cached Cognito tokens + short-lived OAuth auth codes.
-# Create it with:  npx wrangler kv namespace create AC_KV
+# Create it with:  bunx wrangler kv namespace create AC_KV
 # then paste the printed id below.
 [[kv_namespaces]]
 binding = "AC_KV"
 id = "YOUR-KV-NAMESPACE-ID"
 
-# Secrets are NOT stored here. Set them with `npx wrangler secret put <NAME>`:
+# Secrets are NOT stored here. Set them with `bunx wrangler secret put <NAME>`:
 #   TADIRAN_REFRESH       (contents of reverse/refresh_token.txt — the Cognito refresh token)
 #   OAUTH_CLIENT_SECRET   (you choose a long random string; also entered in Google console)
 #   AUTH_TOKEN            (you choose a long random string; the fixed bearer Google stores)
